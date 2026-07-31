@@ -1,0 +1,865 @@
+/* ==========================================
+   HERO SLIDER
+========================================== */
+
+
+
+.hero-slide{
+
+    background:#151515;
+
+    border:1px solid #2A2A2A;
+
+    border-radius:26px;
+
+    display:grid;
+
+    grid-template-columns:430px 1fr;
+
+    min-height:560px;
+
+    overflow:hidden;
+
+    transition:.45s ease;
+
+}
+
+/* ==========================================
+   LEFT
+========================================== */
+
+.hero-left{
+
+    padding:28px;
+
+    border-right:1px solid #242424;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.hero-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+}
+
+.hero-market{
+
+    display:flex;
+
+    gap:16px;
+
+    align-items:center;
+
+}
+
+.hero-icon{
+
+    width:68px;
+
+    height:68px;
+
+    border-radius:18px;
+
+    object-fit:cover;
+
+}
+
+.hero-title{
+
+    font-size:2rem;
+
+    font-weight:700;
+
+    line-height:1.15;
+
+}
+
+.hero-subtitle{
+
+    color:#8E8E8E;
+
+    margin-top:6px;
+
+    font-size:.95rem;
+
+}
+
+.hero-time{
+
+    text-align:right;
+
+}
+
+.hero-time span{
+
+    color:#8A8A8A;
+
+    font-size:.85rem;
+
+}
+
+.hero-time strong{
+
+    display:block;
+
+    margin-top:4px;
+
+    color:#E63946;
+
+    font-size:2rem;
+
+}
+
+/* ==========================================
+   PRICE
+========================================== */
+
+.hero-price-row{
+
+    margin-top:30px;
+
+}
+
+.hero-price-row small{
+
+    color:#999;
+
+    font-size:.85rem;
+
+}
+
+.hero-price-row h3{
+
+    margin-top:5px;
+
+    font-size:2.1rem;
+
+    color:#F59E0B;
+
+    font-weight:700;
+
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.hero-buttons{
+
+    display:flex;
+
+    gap:14px;
+
+    margin-top:28px;
+
+}
+
+.hero-buy{
+
+    flex:1;
+
+    height:62px;
+
+    border:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    font-size:1.05rem;
+
+    font-weight:700;
+
+    transition:.25s;
+
+}
+
+.hero-buy.yes{
+
+    background:#3A2A10;
+
+    color:#F59E0B;
+
+}
+
+.hero-buy.no{
+
+    background:#232C36;
+
+    color:#8DA2B8;
+
+}
+
+.hero-buy:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* ==========================================
+   COMMENTS
+========================================== */
+
+.hero-feed{
+
+    margin-top:28px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+    flex:1;
+
+    overflow:hidden;
+
+}
+
+.feed-item{
+
+    font-size:.93rem;
+
+    color:#F2F2F2;
+
+}
+
+.feed-item span{
+
+    display:block;
+
+    margin-top:3px;
+
+    color:#777;
+
+    font-size:.83rem;
+
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.hero-footer{
+
+    margin-top:28px;
+
+    color:#8D8D8D;
+
+    font-size:1rem;
+
+}
+
+/* ==========================================
+   RIGHT
+========================================== */
+
+.hero-right{
+
+    display:flex;
+
+    flex-direction:column;
+
+    padding:28px;
+
+}
+
+.chart-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+    color:#9A9A9A;
+
+}
+
+.chart-top strong{
+
+    display:block;
+
+    margin-top:6px;
+
+    color:white;
+
+    font-size:1.35rem;
+
+}
+
+.hero-chart{
+
+    position:relative;
+
+    height:620px;
+
+    width:100%;
+
+    flex:none;
+
+}
+
+.hero-chart canvas{
+
+    width:100% !important;
+
+    height:620px !important;
+
+}
+
+.chart-bottom{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:20px;
+
+    color:#8A8A8A;
+
+    font-size:.95rem;
+
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.hero-sidebar{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+.sidebar-card{
+
+    background:#151515;
+
+    border:1px solid #2A2A2A;
+
+    border-radius:22px;
+
+    padding:24px;
+
+}
+
+.sidebar-card h3{
+
+    font-size:1.4rem;
+
+    font-weight:700;
+
+    margin-top:14px;
+
+}
+
+.sidebar-card p{
+
+    color:#9A9A9A;
+
+    margin-top:10px;
+
+    line-height:1.6;
+
+}
+
+.sidebar-card button{
+
+    margin-top:24px;
+
+    width:100%;
+
+    height:48px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#E63946;
+
+    color:white;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+}
+
+.sidebar-badge{
+
+    display:inline-flex;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    background:#3B1016;
+
+    color:#E63946;
+
+    font-size:.78rem;
+
+    font-weight:600;
+
+}
+
+.sidebar-badge.green{
+
+    background:#10331E;
+
+    color:#22C55E;
+
+}
+
+.sidebar-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+.sidebar-header h3{
+
+    margin:0;
+
+    font-size:1.2rem;
+
+}
+
+.sidebar-header a{
+
+    color:#E63946;
+
+    font-size:.9rem;
+
+    text-decoration:none;
+
+}
+
+/* ==========================================
+   INDICATORS
+========================================== */
+
+.hero-indicators{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:10px;
+
+    margin-top:18px;
+
+}
+
+.hero-indicators span{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:#333;
+
+    transition:.3s;
+
+}
+
+.hero-indicators span.active{
+
+    width:34px;
+
+    border-radius:20px;
+
+    background:#E63946;
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:1100px){
+
+.hero-slide{
+
+grid-template-columns:1fr;
+
+}
+
+.hero-left{
+
+border-right:none;
+
+border-bottom:1px solid #242424;
+
+}
+
+.hero-right{
+
+min-height:420px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.hero-left,
+
+.hero-right{
+
+padding:20px;
+
+}
+
+.hero-title{
+
+font-size:1.5rem;
+
+}
+
+.hero-buttons{
+
+flex-direction:column;
+
+}
+
+.hero-time strong{
+
+font-size:1.5rem;
+
+}
+
+}
+
+/* ============================
+   HERO SLIDE ANIMATION
+============================ */
+
+.hero-slider{
+
+    position:relative;
+
+    overflow:hidden;
+
+    will-change:transform,opacity;
+
+}
+
+.hero-changing{
+
+    opacity:0;
+
+    transform:translateX(-120px);
+
+    filter:blur(8px);
+
+    transition:all .55s cubic-bezier(.22,.61,.36,1);
+
+}
+
+/* ===================================
+   PREMIUM LIVE FEED
+=================================== */
+
+.hero-feed{
+
+    position: relative;
+
+    height: 145px;
+
+    overflow: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        white 15%,
+        white 85%,
+        transparent
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        white 15%,
+        white 85%,
+        transparent
+    );
+
+}
+
+.feed-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:10px 0;
+
+    transition:all .6s ease;
+
+    opacity:1;
+
+}
+
+.feed-item strong{
+
+    min-width:120px;
+
+    font-size:.85rem;
+
+    font-weight:700;
+
+}
+
+.feed-item span{
+
+    color:#9CA3AF;
+
+    font-size:.88rem;
+
+    line-height:1.5;
+
+}
+
+.feed-moving{
+
+    opacity:0;
+
+    transform:translateY(-40px);
+
+}
+
+.hero-enter{
+
+    animation:heroEnter .7s cubic-bezier(.22,.61,.36,1);
+
+}
+
+@keyframes heroEnter{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(120px);
+
+        filter:blur(8px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+        filter:blur(0);
+
+    }
+
+}
+
+/*====================================
+ HERO STAGGER ANIMATION
+====================================*/
+
+.hero-item{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+.hero-enter .hero-item{
+
+    opacity:0;
+
+    transform:translateY(25px);
+
+    animation:heroItem .6s forwards;
+
+}
+
+.hero-enter .hero-item:nth-child(1){
+
+    animation-delay:.05s;
+
+}
+
+.hero-enter .hero-item:nth-child(2){
+
+    animation-delay:.12s;
+
+}
+
+.hero-enter .hero-item:nth-child(3){
+
+    animation-delay:.20s;
+
+}
+
+.hero-enter .hero-item:nth-child(4){
+
+    animation-delay:.28s;
+
+}
+
+.hero-enter .hero-item:nth-child(5){
+
+    animation-delay:.36s;
+
+}
+
+.hero-enter .hero-item:nth-child(6){
+
+    animation-delay:.44s;
+
+}
+
+.hero-enter .hero-item:nth-child(7){
+
+    animation-delay:.52s;
+
+}
+
+.hero-enter .hero-item:nth-child(8){
+
+    animation-delay:.60s;
+
+}
+
+@keyframes heroItem{
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.hero-buttons button{
+
+    transition:.35s;
+
+}
+
+.hero-buttons button:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.hero-buttons button:active{
+
+    transform:scale(.95);
+
+}
+
+#heroTitle{
+
+    transition:.45s;
+
+}
+
+.hero-enter #heroTitle{
+
+    letter-spacing:.5px;
+
+}
+
+#heroChart{
+
+    transition:transform .8s ease, opacity .8s ease;
+
+}
+
+.hero-changing #heroChart{
+
+    transform:translateX(-60px) scale(.96);
+
+    opacity:.25;
+
+}
+
+.hero-enter #heroChart{
+
+    animation:chartEnter .8s ease;
+
+}
+
+@keyframes chartEnter{
+
+    from{
+
+        transform:translateX(60px) scale(.96);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:translateX(0);
+
+        opacity:1;
+
+    }
+
+}
+
+.hero-changing{
+
+    box-shadow:none;
+
+}
+
+.hero-enter{
+
+    animation:heroEnter .55s ease;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.35);
+
+}
+
+#heroChart{
+
+    width:100%;
+
+    height:360px;
+
+}

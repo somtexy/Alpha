@@ -1,0 +1,3180 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alpha | Prediction Market</title>
+
+     <link rel="icon" type="image/png" href="assets/images/logo.jpg">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+   
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+
+                    colors: {
+
+                        primary: "#E63946",
+
+                        background: "#090909",
+
+                        surface: "#111111",
+
+                        card: "#171717",
+
+                        border: "#2A2A2A",
+
+                        muted: "#9CA3AF",
+
+                        success: "#22C55E",
+
+                        danger: "#EF4444"
+
+                    },
+
+                    fontFamily: {
+
+                        inter: ["Inter", "sans-serif"]
+
+                    },
+
+                    borderRadius: {
+
+                        xl2: "16px"
+
+                    },
+
+                    boxShadow: {
+
+                        glow: "0 0 30px rgba(230,57,70,.25)",
+
+                        card: "0 15px 40px rgba(0,0,0,.35)"
+
+                    }
+
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Google Material Symbols -->
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+    <!-- Lucide Icons -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet" href="assets/css/style.css">
+     <link rel="stylesheet" href="assets/css/hero-slider.css">
+
+</head>
+
+<body class="bg-background text-white font-inter">
+
+   <!-- ==========================
+     PAGE LOADER
+========================== -->
+
+<div id="pageLoader">
+
+    <img 
+        id="loaderImage" 
+        src="assets/images/logo5.png" 
+        alt="Loading...">
+
+</div>
+
+
+    <!-- ========================= -->
+
+    <!-- APP -->
+
+    <!-- ========================= -->
+
+    <div id="app">
+
+        <!-- ========================= -->
+<!-- NAVBAR -->
+<!-- ========================= -->
+
+<header
+    class="fixed top-0 left-0 w-full z-50 border-b border-border bg-background/80 backdrop-blur-xl">
+
+    <nav class="max-w-[1500px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+
+        <!-- Logo -->
+        <a href="#"
+            class="flex items-center gap-3 shrink-0">
+
+            <div
+                class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-glow">
+
+                 <img src="assets/images/logo.jpg" alt="Alpha">
+
+            </div>
+
+            <div>
+
+                <h1 class="text-xl font-bold tracking-wide">
+                    Alpha
+                </h1>
+
+                <p class="text-xs text-muted -mt-1">
+                    Prediction Market
+                </p>
+
+            </div>
+
+        </a>
+
+        <!-- Search -->
+
+        <!-- ========================= -->
+<!-- PREMIUM SEARCH -->
+<!-- ========================= -->
+
+
+<div class="hidden lg:flex flex-1 max-w-2xl mx-12">
+
+    <button
+        id="openSearch"
+
+        class="w-full h-12 rounded-full
+
+        bg-card/90
+
+        border border-border
+
+        hover:border-primary
+
+        transition-all
+
+        duration-300
+
+        flex
+
+        items-center
+
+        justify-between
+
+        px-5">
+
+        <div class="flex items-center gap-3">
+
+            <span class="material-symbols-rounded text-muted">
+
+                search
+
+            </span>
+
+            <span class="text-muted">
+
+                Search prediction markets...
+
+            </span>
+
+        </div>
+
+        <div
+            class="flex items-center gap-2">
+
+            <kbd
+                class="px-2 py-1 rounded bg-background border border-border text-xs">
+
+                /
+
+            </kbd>
+
+        </div>
+
+    </button>
+
+</div>
+
+        <!-- Desktop Actions -->
+
+        <div
+            class="hidden lg:flex items-center gap-4">
+
+            <button
+                class="text-sm font-medium hover:text-primary transition" id="loginBtn" >
+
+                Login
+
+            </button>
+
+            <button
+                class="bg-primary hover:bg-red-500 transition-all duration-300 px-6 h-11 rounded-xl font-semibold shadow-glow hover:scale-105" id="signupBtn" >
+
+                Sign Up
+
+            </button>
+
+            <!-- Theme -->
+
+            <button
+                id="themeToggle"
+
+                class="w-11 h-11 rounded-xl bg-card border border-border hover:border-primary transition flex items-center justify-center">
+
+                <span class="material-symbols-rounded">
+
+                    dark_mode
+
+                </span>
+
+            </button>
+
+            <!-- Hamburger -->
+
+            <div class="relative group">
+
+                <button
+
+                    id="menuButton"
+
+                    class="w-11 h-11 rounded-xl bg-card border border-border hover:border-primary transition flex items-center justify-center">
+
+                    <span class="material-symbols-rounded">
+
+                        menu
+
+                    </span>
+
+                </button>
+
+                <!-- ========================= -->
+<!-- DESKTOP DROPDOWN -->
+<!-- ========================= -->
+
+<div id="desktopDropdown"
+    class="absolute right-0 top-14 w-80 bg-card/95 backdrop-blur-2xl border border-border rounded-2xl shadow-2xl opacity-0 invisible translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 overflow-hidden">
+
+    <!-- Main Menu -->
+
+    <div class="p-3">
+
+        <a href="#"
+            class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-primary/10 hover:text-primary transition">
+
+            <i data-lucide="trophy" class="w-5 h-5 text-yellow-400"></i>
+
+            <span class="font-medium">
+                Leaderboard
+            </span>
+
+        </a>
+
+        <a href="#"
+            class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-primary/10 hover:text-primary transition">
+
+            <i data-lucide="gift" class="w-5 h-5 text-pink-400"></i>
+
+            <span class="font-medium">
+                Rewards
+            </span>
+
+        </a>
+
+        <!-- Theme Toggle -->
+
+        <div
+            class="flex items-center justify-between px-4 py-3 rounded-xl hover:bg-primary/10 transition">
+
+            <div class="flex items-center gap-4">
+
+                <i data-lucide="moon-star"
+                    class="w-5 h-5 text-blue-400"></i>
+
+                <span class="font-medium">
+
+                    Dark Mode
+
+                </span>
+
+            </div>
+
+            <button id="dropdownTheme"
+                class="w-12 h-7 bg-primary rounded-full relative">
+
+                <span
+                    class="absolute top-1 left-1 w-5 h-5 bg-white rounded-full transition-all">
+
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Divider -->
+
+    <div class="border-t border-border"></div>
+
+    <!-- Sub Menu -->
+
+    <div class="p-3">
+
+        <a href="#"
+            class="flex items-center px-4 py-3 rounded-xl hover:bg-primary/10 transition">
+
+            Accuracy
+
+        </a>
+
+        <a href="#"
+            class="flex items-center px-4 py-3 rounded-xl hover:bg-primary/10 transition">
+
+            Status
+
+        </a>
+
+        <a href="#"
+            class="flex items-center px-4 py-3 rounded-xl hover:bg-primary/10 transition">
+
+            Documentation
+
+        </a>
+
+        <a href="#"
+            class="flex items-center px-4 py-3 rounded-xl hover:bg-primary/10 transition">
+
+            Help Center
+
+        </a>
+
+        <a href="#"
+            class="flex items-center px-4 py-3 rounded-xl hover:bg-primary/10 transition">
+
+            Terms of Use
+
+        </a>
+
+        <a href="#"
+            class="flex items-center justify-between px-4 py-3 rounded-xl hover:bg-primary/10 transition">
+
+            <span>Language</span>
+
+            <i data-lucide="chevron-right"
+                class="w-4 h-4 text-muted"></i>
+
+        </a>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </div>
+
+        <!-- Mobile Buttons -->
+
+        <div
+            class="flex lg:hidden items-center gap-2">
+
+            <button
+
+                class="w-10 h-10 rounded-xl bg-card flex items-center justify-center">
+
+                <span class="material-symbols-rounded">
+
+                    search
+
+                </span>
+
+            </button>
+
+            <button
+
+                id="mobileMenu"
+
+                class="w-10 h-10 rounded-xl bg-card flex items-center justify-center">
+
+                <span class="material-symbols-rounded">
+
+                    menu
+
+                </span>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<!-- ========================= -->
+<!-- MOBILE MENU OVERLAY -->
+<!-- ========================= -->
+
+<div id="mobileOverlay"
+    class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity duration-300">
+</div>
+
+<!-- ========================= -->
+<!-- MOBILE SIDEBAR -->
+<!-- ========================= -->
+
+<aside id="mobileSidebar"
+    class="fixed top-0 left-0 h-screen w-80 max-w-[85%] bg-card border-r border-border z-50 -translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+
+    <!-- Header -->
+
+    <div class="flex items-center justify-between p-6 border-b border-border">
+
+        <div class="flex items-center gap-3">
+
+            <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+
+                <span class="material-symbols-rounded text-white">
+                    monitoring
+                </span>
+
+            </div>
+
+            <div>
+
+                <h2 class="font-bold text-lg">
+                    Alpha
+                </h2>
+
+                <p class="text-xs text-muted">
+                    Prediction Market
+                </p>
+
+            </div>
+
+        </div>
+
+        <button id="closeMobileMenu"
+            class="w-10 h-10 rounded-xl hover:bg-background transition">
+
+            <span class="material-symbols-rounded">
+                close
+            </span>
+
+        </button>
+
+    </div>
+
+    <!-- Search -->
+
+    <div class="p-5">
+
+        <input
+            type="text"
+            placeholder="Search..."
+
+            class="w-full h-11 rounded-xl bg-background border border-border px-4 outline-none focus:border-primary">
+
+    </div>
+
+    <!-- Navigation -->
+
+    <nav class="flex-1 overflow-y-auto px-4 space-y-2">
+
+        <a href="#" class="mobile-link">
+            🏠 Home
+        </a>
+
+        <a href="#" class="mobile-link">
+            🔥 Trending
+        </a>
+
+        <a href="#" class="mobile-link">
+            🏆 Leaderboard
+        </a>
+
+        <a href="#" class="mobile-link">
+            🎁 Rewards
+        </a>
+
+        <a href="#" class="mobile-link">
+            📊 Markets
+        </a>
+
+        <a href="#" class="mobile-link">
+            📈 Portfolio
+        </a>
+
+        <a href="#" class="mobile-link">
+            ⚙️ Settings
+        </a>
+
+        <a href="#" class="mobile-link">
+            📖 Documentation
+        </a>
+
+        <a href="#" class="mobile-link">
+            ❓ Help Center
+        </a>
+
+    </nav>
+
+    <!-- Bottom -->
+
+    <div class="border-t border-border p-5">
+
+        <button
+            class="w-full bg-primary hover:bg-red-500 transition rounded-xl h-11 font-semibold" id="mobileSignupBtn" >
+
+            Sign Up
+
+        </button>
+
+        <button
+            class="w-full mt-3 border border-border rounded-xl h-11 hover:border-primary transition" id="mobileLoginBtn" >
+
+            Login
+
+        </button>
+
+    </div>
+
+</aside>
+
+<!-- ========================= -->
+<!-- SEARCH MODAL -->
+<!-- ========================= -->
+
+<div
+
+id="searchModal"
+
+class="fixed inset-0 z-[100]
+
+hidden
+
+bg-black/50
+
+backdrop-blur-md
+
+flex
+
+items-start
+
+justify-center
+
+pt-24
+
+px-4">
+
+<div
+
+class="w-full
+
+max-w-3xl
+
+rounded-3xl
+
+overflow-hidden
+
+border
+
+border-border
+
+bg-card
+
+shadow-2xl">
+
+<!-- Header -->
+
+<div
+
+class="border-b
+
+border-border
+
+px-6
+
+py-5
+
+flex
+
+items-center
+
+gap-4">
+
+<span class="material-symbols-rounded text-muted">
+
+search
+
+</span>
+
+<input
+
+id="modalSearch"
+
+type="text"
+
+placeholder="Search markets..."
+
+class="flex-1
+
+bg-transparent
+
+outline-none
+
+text-lg
+
+placeholder:text-muted">
+
+<button
+
+id="closeSearch"
+
+class="w-10
+
+h-10
+
+rounded-xl
+
+hover:bg-background
+
+transition">
+
+<span class="material-symbols-rounded">
+
+close
+
+</span>
+
+</button>
+
+</div>
+
+<!-- Search Content -->
+
+<div id="searchContent"
+
+class="max-h-[600px]
+
+overflow-y-auto">
+
+<div
+id="loadingSkeleton"
+class="hidden px-6 py-6 space-y-3">
+
+<div class="animate-pulse h-16 rounded-2xl bg-background"></div>
+
+<div class="animate-pulse h-16 rounded-2xl bg-background"></div>
+
+<div class="animate-pulse h-16 rounded-2xl bg-background"></div>
+
+<div class="animate-pulse h-16 rounded-2xl bg-background"></div>
+
+</div>
+
+<!-- Recent Searches -->
+
+<div class="px-6 pt-6">
+
+<h3 class="text-xs uppercase tracking-widest text-muted">
+
+Recent Searches
+
+</h3>
+
+<div
+
+id="recentSearches"
+
+class="mt-4 space-y-2">
+
+<!-- Filled later -->
+
+</div>
+
+</div>
+
+<!-- Trending -->
+
+<div class="px-6 pt-8">
+
+<h3 class="text-xs uppercase tracking-widest text-muted">
+
+Trending Markets
+
+</h3>
+
+<div
+
+id="trendingMarkets"
+
+class="mt-4 space-y-2">
+
+<!-- Filled later -->
+
+</div>
+
+</div>
+
+<!-- Search Results -->
+
+<div
+    id="searchResults"
+    class="hidden px-6 py-6 space-y-2">
+</div>
+
+<!-- Empty State -->
+
+<div
+    id="emptyState"
+    class="hidden py-20 text-center">
+
+    <span class="material-symbols-rounded text-6xl text-muted">
+
+        search_off
+
+    </span>
+
+    <h3 class="mt-5 text-xl font-semibold">
+
+        No markets found
+
+    </h3>
+
+    <p class="text-muted mt-2">
+
+        Try another keyword.
+
+    </p>
+
+</div>
+
+</div>
+
+<!-- Footer -->
+
+<div
+
+class="border-t
+
+border-border
+
+px-6
+
+py-4
+
+flex
+
+justify-between
+
+text-xs
+
+text-muted">
+
+<div>
+
+↑ ↓ Navigate
+
+</div>
+
+<div>
+
+Enter Open
+
+</div>
+
+<div>
+
+ESC Close
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Spacer -->
+
+<div class="h-20"></div>
+
+<!-- ========================= -->
+<!-- CATEGORY NAVIGATION -->
+<!-- ========================= -->
+
+<section class="border-b border-border bg-background sticky top-20 z-30">
+
+    <div class="max-w-[1500px] mx-auto">
+
+        <div
+            id="categoryNav"
+            class="flex items-center gap-3 overflow-x-auto whitespace-nowrap px-6 py-4 scrollbar-hide">
+
+            <button class="category-btn active">
+                Trending
+            </button>
+
+            <button class="category-btn">
+                Politics
+            </button>
+
+            <button class="category-btn">
+                Crypto
+            </button>
+
+            <button class="category-btn">
+                Sports
+            </button>
+
+            <button class="category-btn">
+                AI
+            </button>
+
+            <button class="category-btn">
+                Business
+            </button>
+
+            <button class="category-btn">
+                Technology
+            </button>
+
+            <button class="category-btn">
+                Finance
+            </button>
+
+            <button class="category-btn">
+                Entertainment
+            </button>
+
+            <button class="category-btn">
+                World
+            </button>
+
+            <button class="category-btn">
+                Economy
+            </button>
+
+            <button class="category-btn">
+                Elections
+            </button>
+
+            <button class="category-btn">
+                Science
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- HERO SECTION -->
+<!-- ========================= -->
+
+<!-- ========================================= -->
+<!-- HERO SECTION -->
+<!-- ========================================= -->
+
+<section class="max-w-[1500px] mx-auto px-6 lg:px-10 py-8">
+
+    <div class="grid lg:grid-cols-[2fr_420px] gap-6">
+
+        <!-- ================================= -->
+        <!-- LEFT HERO SLIDER -->
+        <!-- ================================= -->
+
+        <div class="overflow-visible rounded-3xl">
+
+           <div id="heroSlider" class="hero-slide">
+
+    <!-- LEFT PANEL -->
+    <div class="hero-left">
+
+        <div class="hero-top">
+
+            <div class="hero-market">
+
+                <img
+                    id="heroIcon"
+                    class="hero-icon"
+                    src="">
+
+                <div>
+
+                    <span
+                        id="heroCategory"
+                        class="hero-category hero-item">
+
+                    </span>
+
+                    <h1 id="heroTitle"
+                        class="hero-title hero-item">
+
+                    </h1>
+
+                    <p id="heroSubtitle"
+                        class="hero-subtitle hero-item">
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="hero-time">
+
+                <span>
+
+                    Ends In
+
+                </span>
+
+                <strong id="heroCountdown" class="hero-item">
+
+                </strong>
+
+            </div>
+
+        </div>
+
+        <!-- PRICE -->
+
+        <div class="hero-price hero-item">
+
+            <small>
+
+                Current Price
+
+            </small>
+
+            <h2 id="heroPrice">
+
+            </h2>
+
+        </div>
+
+        <!-- BUTTONS -->
+
+        <div class="hero-buttons hero-item">
+
+            <button
+                id="yesButton"
+                class="hero-buy yes">
+
+            </button>
+
+            <button
+                id="noButton"
+                class="hero-buy no">
+
+            </button>
+
+        </div>
+
+        <!-- COMMENTS -->
+
+        <div
+            id="heroComments"
+            class="hero-feed hero-item">
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <div class="hero-footer">
+
+            <span id="heroVolume">
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+
+    <div class="hero-right">
+
+        <div class="chart-top">
+
+            <div>
+
+                Price To Beat
+
+                <strong id="heroTarget">
+
+                </strong>
+
+            </div>
+
+            <div>
+
+                Current
+
+                <strong id="heroCurrent">
+
+                </strong>
+
+            </div>
+
+        </div>
+
+        <div class="hero-chart hero-item">
+
+            <canvas id="heroChart"></canvas>
+
+            <div class="chart-live-dot"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+            <!-- Indicators -->
+
+            <div id="heroIndicators" class="hero-indicators">
+
+                <!-- JS -->
+
+            </div>
+
+        </div>
+
+        <!-- ================================= -->
+        <!-- RIGHT SIDEBAR -->
+        <!-- ================================= -->
+
+        <div class="hero-sidebar">
+
+            <!-- Promo -->
+
+            <div class="sidebar-card">
+
+    <!-- Floating images background -->
+    <div class="floating-images">
+
+        <img src="assets/images/markets/dogecoin.png">
+        <img src="assets/images/markets/apple.webp">
+        <img src="assets/images/markets/eth2.png">
+        <img src="assets/images/metamask1.png">
+        <img src="assets/images/markets/usa.webp">
+        <img src="assets/images/markets/bitcoin.png">
+        <img src="assets/images/okx.jpg">
+
+    </div>
+
+
+    <div class="card-content">
+
+        <span class="sidebar-badge">
+            NEW
+        </span>
+
+        <h3>
+            Predict Tomorrow's Headlines
+        </h3>
+
+        <p>
+            Trade politics, crypto, sports, AI and global events.
+        </p>
+
+        <button>
+            Explore Markets
+        </button>
+
+    </div>
+
+</div>
+
+
+
+            <!-- Rewards -->
+
+            <div class="sidebar-card rewards">
+
+                <span class="sidebar-badge green">
+
+                    REWARDS
+
+                </span>
+
+                <h3>
+
+                    Earn While You Predict
+
+                </h3>
+
+                <p>
+
+                    Climb the leaderboard and unlock exclusive rewards.
+
+                </p>
+
+                <button>
+
+                    View Rewards
+
+                </button>
+
+            </div>
+
+            <!-- Trending -->
+
+            <div class="sidebar-card">
+
+                <div class="sidebar-header">
+
+                    <h3>
+
+                        Trending
+
+                    </h3>
+
+                    <a href="#">
+
+                        View all
+
+                    </a>
+
+                </div>
+
+                <div id="trendingMarkets">
+
+                    <!-- JS -->
+
+                </div>
+
+            </div>
+
+       
+
+
+
+    <!-- Market List -->
+
+    <div class="space-y-4">
+
+        <!-- Market 1 -->
+
+        <div class="trending-market">
+
+            <div class="flex items-center gap-3">
+
+                <img
+                    src="assets/images/markets/bitcoin.png"
+                    alt="Bitcoin"
+                    class="w-10 h-10 rounded-full bg-background p-1">
+
+                <div>
+
+                    <h4 class="font-semibold">
+
+                        Bitcoin Above $150K
+
+                    </h4>
+
+                    <p class="text-xs text-muted">
+
+                        Crypto
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="text-right">
+
+                <p class="font-bold text-emerald-400">
+
+                    72%
+
+                </p>
+
+                <p class="text-xs text-muted">
+
+                    $2.4M Vol
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Market 2 -->
+
+        <div class="trending-market">
+
+            <div class="flex items-center gap-3">
+
+                <img
+                    src="assets/images/markets/usa.webp"
+                    alt="Election"
+                    class="w-10 h-10 rounded-full bg-background p-1">
+
+                <div>
+
+                    <h4 class="font-semibold">
+
+                        US Election Winner
+
+                    </h4>
+
+                    <p class="text-xs text-muted">
+
+                        Politics
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="text-right">
+
+                <p class="font-bold text-emerald-400">
+
+                    61%
+
+                </p>
+
+                <p class="text-xs text-muted">
+
+                    $5.8M Vol
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Market 3 -->
+
+        <div class="trending-market">
+
+            <div class="flex items-center gap-3">
+
+                <img
+                    src="assets/images/markets/clw.webp"
+                    alt="Champions League"
+                    class="w-10 h-10 rounded-full bg-background p-1">
+
+                <div>
+
+                    <h4 class="font-semibold">
+
+                        UCL Final Winner
+
+                    </h4>
+
+                    <p class="text-xs text-muted">
+
+                        Sports
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="text-right">
+
+                <p class="font-bold text-emerald-400">
+
+                    54%
+
+                </p>
+
+                <p class="text-xs text-muted">
+
+                    $1.9M Vol
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Market 4 -->
+
+        <div class="trending-market">
+
+            <div class="flex items-center gap-3">
+
+                <img
+                    src="assets/images/markets/gbt.webp"
+                    alt="AI"
+                    class="w-10 h-10 rounded-full bg-background p-1">
+
+                <div>
+
+                    <h4 class="font-semibold">
+
+                        GPT-6 Released This Year
+
+                    </h4>
+
+                    <p class="text-xs text-muted">
+
+                        AI
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="text-right">
+
+                <p class="font-bold text-emerald-400">
+
+                    80%
+
+                </p>
+
+                <p class="text-xs text-muted">
+
+                    $980K Vol
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </div>
+
+    </div>
+     </aside>
+
+    </div>
+
+</section>
+        
+
+
+
+<!-- ========================= --> <!-- PREDICTION MARKETS --> <!-- ========================= --> <section class="max-w-[1500px] mx-auto px-6 lg:px-10 py-12"> <!-- Header --> <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-8"> <div> <h2 class="text-3xl font-bold"> Prediction Markets </h2> <p class="text-muted mt-2"> Explore active markets across crypto, politics, sports, AI, finance and more. </p> </div> 
+    
+<div class="market-header-actions flex gap-3">
+
+   
+<div class="flex items-center gap-3">
+
+    <!-- Search -->
+    <button
+        class="w-11 h-11 rounded-xl border border-border bg-[#171717]
+        hover:border-primary hover:text-primary transition flex items-center justify-center">
+
+        <span class="material-symbols-rounded">
+            search
+        </span>
+
+    </button>
+
+    <!-- Filter -->
+    <button
+        class="w-11 h-11 rounded-xl border border-border bg-[#171717]
+        hover:border-primary hover:text-primary transition flex items-center justify-center">
+
+        <span class="material-symbols-rounded">
+            tune
+        </span>
+
+    </button>
+
+    <!-- Bookmarks -->
+    <button
+        class="w-11 h-11 rounded-xl border border-border bg-[#171717]
+        hover:border-primary hover:text-primary transition flex items-center justify-center">
+
+        <span class="material-symbols-rounded">
+            bookmark
+        </span>
+
+    </button>
+
+</div>
+</div>
+
+</div> <!-- Filters --> <div class="flex gap-3 overflow-x-auto whitespace-nowrap scrollbar-hide pb-2"> <button class="market-filter active"> All </button> <button class="market-filter"> Trending </button> <button class="market-filter"> Crypto </button> <button class="market-filter"> Politics </button> <button class="market-filter"> Sports </button> <button class="market-filter"> AI </button> <button class="market-filter"> Business </button> <button class="market-filter"> Technology </button> <button class="market-filter"> Finance </button> </div>
+
+
+
+
+ <!-- Market Grid -->
+
+    <div id="marketsGrid">
+
+<!-- ========================= -->
+<!-- CARD 1 -->
+<!-- ========================= -->
+
+<div class="market-card">
+
+    <div class="market-header">
+
+        <div class="market-info">
+
+            <img
+                src="assets/images/markets/ballond.png"
+                class="market-logo"
+                alt="Ballon d'Or">
+
+            <h3 class="market-title">
+
+                Ballon d'Or Winner 2026
+
+            </h3>
+
+        </div>
+
+        <button class="bookmark-btn">
+
+            <span class="material-symbols-rounded">
+
+                bookmark
+
+            </span>
+
+        </button>
+
+    </div>
+
+    <div class="market-options">
+
+        <div class="market-option">
+
+            <span class="option-name">Lionel Messi</span>
+
+            <span class="option-percent">44%</span>
+
+            <button class="yes-pill">Yes</button>
+
+            <button class="no-pill">No</button>
+
+        </div>
+
+        <div class="market-option">
+
+            <span class="option-name">Lamine Yamal</span>
+
+            <span class="option-percent">30%</span>
+
+            <button class="yes-pill">Yes</button>
+
+            <button class="no-pill">No</button>
+
+        </div>
+
+        <div class="market-option">
+
+            <span class="option-name">Kylian Mbappé</span>
+
+            <span class="option-percent">18%</span>
+
+            <button class="yes-pill">Yes</button>
+
+            <button class="no-pill">No</button>
+
+        </div>
+
+    </div>
+
+    <div class="market-footer">
+
+        <span class="market-volume">
+
+            🔴 LIVE · $9M Vol.
+
+        </span>
+
+        <div class="market-actions">
+
+            <button>
+
+                <span class="material-symbols-rounded">
+
+                    featured_seasonal_and_gifts
+
+                </span>
+
+            </button>
+
+            <button>
+
+                <span class="material-symbols-rounded">
+
+                    bookmark
+
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- CARD 2 -->
+<!-- ========================= -->
+
+<div class="market-card">
+
+    <div class="market-header">
+
+        <div class="market-info">
+
+            <img
+                src="assets/images/markets/bitcoin.png"
+                class="market-logo"
+                alt="Bitcoin">
+
+            <h3 class="market-title">
+
+                Bitcoin Above $150,000
+
+            </h3>
+
+        </div>
+
+        <button class="bookmark-btn">
+
+            <span class="material-symbols-rounded">
+
+                bookmark
+
+            </span>
+
+        </button>
+
+    </div>
+
+    <div class="market-options">
+
+        <div class="market-option">
+
+            <span class="option-name">YES</span>
+
+            <span class="option-percent">72%</span>
+
+            <button class="yes-pill">Yes</button>
+
+            <button class="no-pill">No</button>
+
+        </div>
+
+        <div class="market-option">
+
+            <span class="option-name">NO</span>
+
+            <span class="option-percent">28%</span>
+
+            <button class="yes-pill">Yes</button>
+
+            <button class="no-pill">No</button>
+
+        </div>
+
+    </div>
+
+    <div class="market-footer">
+
+        <span class="market-volume">
+
+            🟢 NEW · $2.4M Vol.
+
+        </span>
+
+        <div class="market-actions">
+
+            <button>
+
+                <span class="material-symbols-rounded">
+
+                    featured_seasonal_and_gifts
+
+                </span>
+
+            </button>
+
+            <button>
+
+                <span class="material-symbols-rounded">
+
+                    bookmark
+
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- CARD 3 -->
+<!-- ========================= -->
+
+<div class="market-card">
+
+    <div class="market-header">
+
+        <div class="market-info">
+
+            <img
+                src="assets/images/markets/usa.webp"
+                class="market-logo"
+                alt="Election">
+
+            <h3 class="market-title">
+
+                US Presidential Election 2028
+
+            </h3>
+
+        </div>
+
+        <button class="bookmark-btn">
+
+            <span class="material-symbols-rounded">
+
+                bookmark
+
+            </span>
+
+        </button>
+
+    </div>
+
+    <div class="market-options">
+
+        <div class="market-option">
+
+            <span class="option-name">Republican</span>
+
+            <span class="option-percent">58%</span>
+
+            <button class="yes-pill">Yes</button>
+
+            <button class="no-pill">No</button>
+
+        </div>
+
+        <div class="market-option">
+
+            <span class="option-name">Democrat</span>
+
+            <span class="option-percent">42%</span>
+
+            <button class="yes-pill">Yes</button>
+
+            <button class="no-pill">No</button>
+
+        </div>
+
+    </div>
+
+    <div class="market-footer">
+
+        <span class="market-volume">
+
+            🟡 ENDING SOON · $12M Vol.
+
+        </span>
+
+        <div class="market-actions">
+
+            <button>
+
+                <span class="material-symbols-rounded">
+
+                    featured_seasonal_and_gifts
+
+                </span>
+
+            </button>
+
+            <button>
+
+                <span class="material-symbols-rounded">
+
+                    bookmark
+
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- CARD 4 -->
+<!-- ========================= -->
+
+<div class="market-card">
+
+    <div class="market-header">
+
+        <div class="market-info">
+
+            <img
+                src="assets/images/markets/gbt.webp"
+                class="market-logo"
+                alt="AI">
+
+            <h3 class="market-title">
+
+                GPT-6 Released in 2026
+
+            </h3>
+
+        </div>
+
+        <button class="bookmark-btn">
+
+            <span class="material-symbols-rounded">
+
+                bookmark
+
+            </span>
+
+        </button>
+
+    </div>
+
+    <div class="market-options">
+
+        <div class="market-option">
+
+            <span class="option-name">YES</span>
+
+            <span class="option-percent">81%</span>
+
+            <button class="yes-pill">Yes</button>
+
+            <button class="no-pill">No</button>
+
+        </div>
+
+        <div class="market-option">
+
+            <span class="option-name">NO</span>
+
+            <span class="option-percent">19%</span>
+
+            <button class="yes-pill">Yes</button>
+
+            <button class="no-pill">No</button>
+
+        </div>
+
+    </div>
+
+    <div class="market-footer">
+
+        <span class="market-volume">
+
+            🔵 TODAY · $6.8M Vol.
+
+        </span>
+
+        <div class="market-actions">
+
+            <button>
+
+                <span class="material-symbols-rounded">
+
+                    featured_seasonal_and_gifts
+
+                </span>
+
+            </button>
+
+            <button>
+
+                <span class="material-symbols-rounded">
+
+                    bookmark
+
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- CARD 5 -->
+<!-- ========================= -->
+
+<div class="market-card">
+
+    <div class="market-header">
+
+        <div class="market-info">
+
+            <img
+                src="assets/images/markets/007.webp"
+                class="market-logo"
+                alt="James Bond">
+
+            <h3 class="market-title">
+
+                Next James Bond Actor
+
+            </h3>
+
+        </div>
+
+        <button class="bookmark-btn">
+            <span class="material-symbols-rounded">
+                bookmark
+            </span>
+        </button>
+
+    </div>
+
+    <div class="market-options">
+
+        <div class="market-option">
+            <span class="option-name">Aaron Taylor-Johnson</span>
+            <span class="option-percent">41%</span>
+            <button class="yes-pill">Yes</button>
+            <button class="no-pill">No</button>
+        </div>
+
+        <div class="market-option">
+            <span class="option-name">Henry Cavill</span>
+            <span class="option-percent">32%</span>
+            <button class="yes-pill">Yes</button>
+            <button class="no-pill">No</button>
+        </div>
+
+        <div class="market-option">
+            <span class="option-name">Theo James</span>
+            <span class="option-percent">17%</span>
+            <button class="yes-pill">Yes</button>
+            <button class="no-pill">No</button>
+        </div>
+
+    </div>
+
+    <div class="market-footer">
+
+        <span class="market-volume">
+            🎬 TRENDING · $4.3M Vol.
+        </span>
+
+        <div class="market-actions">
+            <button><span class="material-symbols-rounded">featured_seasonal_and_gifts</span></button>
+            <button><span class="material-symbols-rounded">bookmark</span></button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- CARD 6 -->
+<!-- ========================= -->
+
+<div class="market-card">
+
+    <div class="market-header">
+
+        <div class="market-info">
+
+            <img
+                src="assets/images/markets/pp.jpg"
+                class="market-logo"
+                alt="NFT">
+
+            <h3 class="market-title">
+
+                Pudgy Penguins Floor Above 25 ETH
+
+            </h3>
+
+        </div>
+
+        <button class="bookmark-btn">
+            <span class="material-symbols-rounded">
+                bookmark
+            </span>
+        </button>
+
+    </div>
+
+    <div class="market-options">
+
+        <div class="market-option">
+            <span class="option-name">YES</span>
+            <span class="option-percent">39%</span>
+            <button class="yes-pill">Yes</button>
+            <button class="no-pill">No</button>
+        </div>
+
+        <div class="market-option">
+            <span class="option-name">NO</span>
+            <span class="option-percent">61%</span>
+            <button class="yes-pill">Yes</button>
+            <button class="no-pill">No</button>
+        </div>
+
+    </div>
+
+    <div class="market-footer">
+
+        <span class="market-volume">
+            🖼 NFT · $820K Vol.
+        </span>
+
+        <div class="market-actions">
+            <button><span class="material-symbols-rounded">featured_seasonal_and_gifts</span></button>
+            <button><span class="material-symbols-rounded">bookmark</span></button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- CARD 7 -->
+<!-- ========================= -->
+
+<div class="market-card">
+
+    <div class="market-header">
+
+        <div class="market-info">
+
+            <img
+                src="assets/images/markets/apple.webp"
+                class="market-logo"
+                alt="Apple">
+
+            <h3 class="market-title">
+
+                Apple Announces Foldable iPhone
+
+            </h3>
+
+        </div>
+
+        <button class="bookmark-btn">
+            <span class="material-symbols-rounded">
+                bookmark
+            </span>
+        </button>
+
+    </div>
+
+    <div class="market-options">
+
+        <div class="market-option">
+            <span class="option-name">YES</span>
+            <span class="option-percent">67%</span>
+            <button class="yes-pill">Yes</button>
+            <button class="no-pill">No</button>
+        </div>
+
+        <div class="market-option">
+            <span class="option-name">NO</span>
+            <span class="option-percent">33%</span>
+            <button class="yes-pill">Yes</button>
+            <button class="no-pill">No</button>
+        </div>
+
+    </div>
+
+    <div class="market-footer">
+
+        <span class="market-volume">
+            📱 TECH · $3.9M Vol.
+        </span>
+
+        <div class="market-actions">
+            <button><span class="material-symbols-rounded">featured_seasonal_and_gifts</span></button>
+            <button><span class="material-symbols-rounded">bookmark</span></button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- CARD 8 -->
+<!-- ========================= -->
+
+<div class="market-card">
+
+    <div class="market-header">
+
+        <div class="market-info">
+
+            <img
+                src="assets/images/markets/gold.webp"
+                class="market-logo"
+                alt="Gold">
+
+            <h3 class="market-title">
+
+                Gold Above $4,000 Before 2027
+
+            </h3>
+
+        </div>
+
+        <button class="bookmark-btn">
+            <span class="material-symbols-rounded">
+                bookmark
+            </span>
+        </button>
+
+    </div>
+
+    <div class="market-options">
+
+        <div class="market-option">
+            <span class="option-name">YES</span>
+            <span class="option-percent">48%</span>
+            <button class="yes-pill">Yes</button>
+            <button class="no-pill">No</button>
+        </div>
+
+        <div class="market-option">
+            <span class="option-name">NO</span>
+            <span class="option-percent">52%</span>
+            <button class="yes-pill">Yes</button>
+            <button class="no-pill">No</button>
+        </div>
+
+    </div>
+
+    <div class="market-footer">
+
+        <span class="market-volume">
+            💰 FINANCE · $5.6M Vol.
+        </span>
+
+        <div class="market-actions">
+            <button><span class="material-symbols-rounded">featured_seasonal_and_gifts</span></button>
+            <button><span class="material-symbols-rounded">bookmark</span></button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- CARD 9 -->
+<!-- ========================= -->
+
+<div class="market-card binary-card">
+
+    <!-- Header -->
+
+    <div class="market-header">
+
+        <div class="market-info">
+
+            <img
+                src="assets/images/markets/eth2.png"
+                class="market-logo"
+                alt="Ethereum ETF">
+
+
+            <h3 class="market-title">
+
+                Ethereum ETF Approved Before October 2026
+
+            </h3>
+
+        </div>
+
+
+        <button class="bookmark-btn">
+
+            <span class="material-symbols-rounded">
+
+                bookmark
+
+            </span>
+
+        </button>
+
+
+    </div>
+
+
+
+    <!-- Probability Ring -->
+
+    <div class="binary-probability compact">
+
+    <svg
+        class="binary-ring"
+        viewBox="0 0 120 120">
+
+        <circle
+            class="binary-ring-bg"
+            cx="60"
+            cy="60"
+            r="42">
+        </circle>
+
+
+        <circle
+            class="binary-ring-progress"
+            id="chanceRing"
+            cx="60"
+            cy="60"
+            r="42">
+        </circle>
+
+    </svg>
+
+
+    <div class="binary-center">
+
+        <h2 id="chanceValue">
+            64%
+        </h2>
+
+        <span>
+            chance
+        </span>
+
+    </div>
+
+</div>
+
+
+
+    <!-- Options -->
+
+    <div class="market-options">
+
+
+        <div class="market-option">
+
+
+            <span class="option-name">
+
+                YES
+
+            </span>
+
+
+            <span 
+
+            class="option-percent"
+
+            id="yesPercent">
+
+
+            64%
+
+</span>
+
+            <button class="yes-pill">
+
+                Yes
+
+            </button>
+
+
+            <button class="no-pill">
+
+                No
+
+            </button>
+
+
+        </div>
+
+
+
+        <div class="market-option">
+
+
+            <span class="option-name">
+
+                NO
+
+            </span>
+
+
+            
+            <span 
+class="option-percent"
+id="noPercent">
+
+36%
+
+</span>
+
+
+            <button class="yes-pill">
+
+                Yes
+
+            </button>
+
+
+            <button class="no-pill">
+
+                No
+
+            </button>
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+    <!-- Footer -->
+
+    <div class="market-footer">
+
+
+        <span class="market-volume">
+
+            🔴 LIVE · $2M Vol.
+
+        </span>
+
+
+
+        <div class="market-actions">
+
+
+            <button>
+
+                <span class="material-symbols-rounded">
+
+                    featured_seasonal_and_gifts
+
+                </span>
+
+            </button>
+
+
+
+            <button>
+
+                <span class="material-symbols-rounded">
+
+                    bookmark
+
+                </span>
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+    
+
+</div>
+
+<div class="market-card">
+
+<div class="market-header">
+
+<div class="market-info">
+
+<img src="assets/images/markets/spacex.jpg" class="market-logo">
+
+<h3 class="market-title">
+SpaceX Lands Humans on Mars Before 2030
+</h3>
+
+</div>
+
+<button class="bookmark-btn">
+<span class="material-symbols-rounded">bookmark</span>
+</button>
+
+</div>
+
+<div class="market-options">
+
+<div class="market-option">
+<span class="option-name">YES</span>
+<span class="option-percent">46%</span>
+<button class="yes-pill">Yes</button>
+<button class="no-pill">No</button>
+</div>
+
+<div class="market-option">
+<span class="option-name">NO</span>
+<span class="option-percent">54%</span>
+<button class="yes-pill">Yes</button>
+<button class="no-pill">No</button>
+</div>
+
+</div>
+
+<div class="market-footer">
+
+<span class="market-volume">
+🚀 SPACE · $8.2M Vol.
+</span>
+
+<div class="market-actions">
+<button><span class="material-symbols-rounded">featured_seasonal_and_gifts</span></button>
+<button><span class="material-symbols-rounded">bookmark</span></button>
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="market-card binary-card">
+
+    <!-- Header -->
+
+    <div class="market-header">
+
+        <div class="market-info">
+
+            <img
+                src="assets/images/markets/tesla.jpg"
+                class="market-logo"
+                alt="Tesla Stock">
+
+
+            <h3 class="market-title">
+
+                Tesla Stock Above $500 Before 2027
+
+            </h3>
+
+        </div>
+
+
+        <button class="bookmark-btn">
+
+            <span class="material-symbols-rounded">
+
+                bookmark
+
+            </span>
+
+        </button>
+
+
+    </div>
+
+
+
+    <!-- Probability Ring -->
+
+    <div class="binary-probability compact">
+
+    <svg
+        class="binary-ring"
+        viewBox="0 0 120 120">
+
+        <circle
+            class="binary-ring-bg"
+            cx="60"
+            cy="60"
+            r="42">
+        </circle>
+
+
+        <circle
+            class="binary-ring-progress"
+            id="chanceRing"
+            cx="60"
+            cy="60"
+            r="42">
+        </circle>
+
+    </svg>
+
+
+    <div class="binary-center">
+
+        <h2 id="chanceValue">
+            58%
+        </h2>
+
+        <span>
+            chance
+        </span>
+
+    </div>
+
+</div>
+
+
+
+    <!-- Options -->
+
+    <div class="market-options">
+
+
+        <div class="market-option">
+
+
+            <span class="option-name">
+
+                YES
+
+            </span>
+
+
+            <span 
+
+            class="option-percent"
+
+            id="yesPercent">
+
+
+            58%
+
+</span>
+
+            <button class="yes-pill">
+
+                Yes
+
+            </button>
+
+
+            <button class="no-pill">
+
+                No
+
+            </button>
+
+
+        </div>
+
+
+
+        <div class="market-option">
+
+
+            <span class="option-name">
+
+                NO
+
+            </span>
+
+
+            
+            <span 
+class="option-percent"
+id="noPercent">
+
+42%
+
+</span>
+
+
+            <button class="yes-pill">
+
+                Yes
+
+            </button>
+
+
+            <button class="no-pill">
+
+                No
+
+            </button>
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+    <!-- Footer -->
+
+    <div class="market-footer">
+
+
+        <span class="market-volume">
+
+            💹 STOCKS · $4.7M Vol.
+
+        </span>
+
+
+
+        <div class="market-actions">
+
+
+            <button>
+
+                <span class="material-symbols-rounded">
+
+                    featured_seasonal_and_gifts
+
+                </span>
+
+            </button>
+
+
+
+            <button>
+
+                <span class="material-symbols-rounded">
+
+                    bookmark
+
+                </span>
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+    
+
+</div>
+
+
+
+<div class="market-card">
+
+<div class="market-header">
+
+<div class="market-info">
+
+<img src="assets/images/markets/eth2.png" class="market-logo">
+
+<h3 class="market-title">
+Ethereum Above $10,000
+</h3>
+
+</div>
+
+<button class="bookmark-btn">
+<span class="material-symbols-rounded">bookmark</span>
+</button>
+
+</div>
+
+<div class="market-options">
+
+<div class="market-option">
+<span class="option-name">YES</span>
+<span class="option-percent">62%</span>
+<button class="yes-pill">Yes</button>
+<button class="no-pill">No</button>
+</div>
+
+<div class="market-option">
+<span class="option-name">NO</span>
+<span class="option-percent">38%</span>
+<button class="yes-pill">Yes</button>
+<button class="no-pill">No</button>
+</div>
+
+</div>
+
+<div class="market-footer">
+
+<span class="market-volume">
+📊 CRYPTOCURRENCY · $6.3M Vol.
+</span>
+
+<div class="market-actions">
+<button><span class="material-symbols-rounded">featured_seasonal_and_gifts</span></button>
+<button><span class="material-symbols-rounded">bookmark</span></button>
+</div>
+
+</div>
+
+</div>
+
+<div class="market-card">
+
+<div class="market-header">
+
+<div class="market-info">
+
+<img src="assets/images/markets/flagngn.png" class="market-logo">
+
+<h3 class="market-title">
+Nigeria Wins AFCON 2027
+</h3>
+
+</div>
+
+<button class="bookmark-btn">
+<span class="material-symbols-rounded">bookmark</span>
+</button>
+
+</div>
+
+<div class="market-options">
+
+<div class="market-option">
+<span class="option-name">YES</span>
+<span class="option-percent">33%</span>
+<button class="yes-pill">Yes</button>
+<button class="no-pill">No</button>
+</div>
+
+<div class="market-option">
+<span class="option-name">NO</span>
+<span class="option-percent">67%</span>
+<button class="yes-pill">Yes</button>
+<button class="no-pill">No</button>
+</div>
+
+</div>
+
+<div class="market-footer">
+
+<span class="market-volume">
+🏆 SPORTS · $2.1M Vol.
+</span>
+
+<div class="market-actions">
+<button><span class="material-symbols-rounded">featured_seasonal_and_gifts</span></button>
+<button><span class="material-symbols-rounded">bookmark</span></button>
+</div>
+
+</div>
+
+</div>
+
+<div class="market-card">
+
+<div class="market-header">
+
+<div class="market-info">
+
+<img src="assets/images/markets/apple.webp" class="market-logo">
+
+<h3 class="market-title">
+Apple Releases AR Glasses
+</h3>
+
+</div>
+
+<button class="bookmark-btn">
+<span class="material-symbols-rounded">bookmark</span>
+</button>
+
+</div>
+
+<div class="market-options">
+
+<div class="market-option">
+<span class="option-name">YES</span>
+<span class="option-percent">71%</span>
+<button class="yes-pill">Yes</button>
+<button class="no-pill">No</button>
+</div>
+
+<div class="market-option">
+<span class="option-name">NO</span>
+<span class="option-percent">29%</span>
+<button class="yes-pill">Yes</button>
+<button class="no-pill">No</button>
+</div>
+
+</div>
+
+<div class="market-footer">
+
+<span class="market-volume">
+🟡 TECHNOLOGY · $5.2M Vol.
+</span>
+
+<div class="market-actions">
+<button><span class="material-symbols-rounded">featured_seasonal_and_gifts</span></button>
+<button><span class="material-symbols-rounded">bookmark</span></button>
+</div>
+
+</div>
+
+</div>
+
+<div class="market-card">
+
+<div class="market-header">
+
+<div class="market-info">
+
+<img src="assets/images/markets/dogecoin.png" class="market-logo">
+
+<h3 class="market-title">
+Dogecoin Above $1
+</h3>
+
+</div>
+
+<button class="bookmark-btn">
+<span class="material-symbols-rounded">bookmark</span>
+</button>
+
+</div>
+
+<div class="market-options">
+
+<div class="market-option">
+<span class="option-name">YES</span>
+<span class="option-percent">29%</span>
+<button class="yes-pill">Yes</button>
+<button class="no-pill">No</button>
+</div>
+
+<div class="market-option">
+<span class="option-name">NO</span>
+<span class="option-percent">71%</span>
+<button class="yes-pill">Yes</button>
+<button class="no-pill">No</button>
+</div>
+
+</div>
+
+<div class="market-footer">
+
+<span class="market-volume">
+🐶 MEME · $2.9M Vol.
+</span>
+
+<div class="market-actions">
+<button><span class="material-symbols-rounded">featured_seasonal_and_gifts</span></button>
+<button><span class="material-symbols-rounded">bookmark</span></button>
+</div>
+
+</div>
+
+</div>
+
+<div class="market-card">
+
+<div class="market-header">
+
+<div class="market-info">
+
+<img src="assets/images/markets/netflix.webp" class="market-logo">
+
+<h3 class="market-title">
+Netflix Becomes World's Largest Media Company
+</h3>
+
+</div>
+
+<button class="bookmark-btn">
+<span class="material-symbols-rounded">bookmark</span>
+</button>
+
+</div>
+
+<div class="market-options">
+
+<div class="market-option">
+<span class="option-name">YES</span>
+<span class="option-percent">36%</span>
+<button class="yes-pill">Yes</button>
+<button class="no-pill">No</button>
+</div>
+
+<div class="market-option">
+<span class="option-name">NO</span>
+<span class="option-percent">64%</span>
+<button class="yes-pill">Yes</button>
+<button class="no-pill">No</button>
+</div>
+
+</div>
+
+<div class="market-footer">
+
+<span class="market-volume">
+🎬 BUSINESS · $1.7M Vol.
+</span>
+
+<div class="market-actions">
+<button><span class="material-symbols-rounded">featured_seasonal_and_gifts</span></button>
+<button><span class="material-symbols-rounded">bookmark</span></button>
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+<!-- View All -->
+
+<div class="flex justify-center mt-12">
+
+    <button
+        class="px-8 py-4 rounded-xl bg-primary text-white font-semibold
+        hover:scale-105 hover:shadow-xl transition">
+
+        View All Markets
+
+    </button>
+
+</div>
+
+</section>
+
+
+        <!-- Market Cards -->
+
+
+
+     
+
+
+
+        <!-- Footer -->
+
+<!-- ==========================================
+FOOTER
+========================================== -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Brand -->
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+
+                <img src="assets/images/logo.jpg" alt="Alpha">
+
+                <h2>Alpha</h2>
+
+            </div>
+
+            <p>
+                The future of decentralized prediction markets.
+                Trade on events across crypto, politics,
+                AI, sports and finance.
+            </p>
+
+        </div>
+
+        <!-- Links -->
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h4>Markets</h4>
+
+                <a href="#">Crypto</a>
+                <a href="#">Politics</a>
+                <a href="#">Sports</a>
+                <a href="#">AI</a>
+                <a href="#">Finance</a>
+
+            </div>
+
+            <div>
+
+                <h4>Company</h4>
+
+                <a href="#">About</a>
+                <a href="#">Blog</a>
+                <a href="#">Careers</a>
+                <a href="#">Press</a>
+                <a href="#">Status</a>
+
+            </div>
+
+            <div>
+
+                <h4>Resources</h4>
+
+                <a href="#">Help Center</a>
+                <a href="#">API</a>
+                <a href="#">Documentation</a>
+                <a href="#">Contact</a>
+                <a href="#">Terms</a>
+
+            </div>
+
+            <div>
+
+                <h4>Community</h4>
+
+                <a href="#">Discord</a>
+                <a href="#">Telegram</a>
+                <a href="#">X (Twitter)</a>
+                <a href="#">GitHub</a>
+                <a href="#">LinkedIn</a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Bottom -->
+
+        <div class="footer-bottom">
+
+            <div class="footer-social">
+
+    <a href="#" title="Email">
+        <i class="fa-regular fa-envelope"></i>
+    </a>
+
+    <a href="#" title="X">
+        <i class="fa-brands fa-x-twitter"></i>
+    </a>
+
+    <a href="#" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+
+    <a href="#" title="Discord">
+        <i class="fa-brands fa-discord"></i>
+    </a>
+
+    <a href="#" title="TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+    </a>
+
+    <a href="#" title="Telegram">
+        <i class="fa-brands fa-telegram"></i>
+    </a>
+
+    <a href="#" title="GitHub">
+        <i class="fa-brands fa-github"></i>
+    </a>
+
+</div>
+
+<div class="footer-language">
+
+    <i class="fa-solid fa-globe"></i>
+
+    <span>English</span>
+
+    <i class="fa-solid fa-chevron-down"></i>
+
+</div>
+
+            <p>
+
+                © 2026 Alpha. All rights reserved.
+
+            </p>
+
+        </div>
+
+        <div class="footer-disclaimer">
+
+            Trading prediction markets involves substantial financial
+            risk. Prices represent market probabilities and are not
+            guarantees of future outcomes. Alpha does not provide
+            financial or investment advice. Please trade responsibly.
+
+        </div>
+
+    </div>
+
+</footer>
+
+<div id="authOverlay">
+
+<div id="authModal">
+
+<h2 class="auth-title">
+Welcome to Alpha
+</h2>
+
+<p class="auth-sub">
+Trade the future before it happens.
+</p>
+
+<button class="google-btn">
+Continue with Google
+</button>
+
+<div class="auth-divider">
+OR
+</div>
+
+<div class="email-row">
+
+<input
+type="email"
+placeholder="Email address">
+
+<button>
+Continue
+</button>
+
+</div>
+
+<div class="wallet-grid">
+
+<button class="wallet-btn">
+<img src="assets/images/metamask1.png">
+</button>
+
+<button class="wallet-btn">
+<img src="assets/images/steam.webp">
+</button>
+
+<button class="wallet-btn">
+<img src="assets/images/coinbase1.png">
+</button>
+
+<button class="wallet-btn">
+<img src="assets/images/trust1.png">
+</button>
+
+<button class="wallet-btn">
+<img src="assets/images/telegram.jpg">
+</button>
+
+<button class="wallet-btn">
+<img src="assets/images/phantom.jpg">
+</button>
+
+<button class="wallet-btn">
+<img src="assets/images/okx.jpg">
+</button>
+
+<button class="wallet-btn">
+    <i class="fa-solid fa-bars"></i>
+</button>
+</div>
+
+<div class="auth-footer">
+
+<a href="#">Terms</a>
+
+•
+
+<a href="#">Privacy</a>
+
+</div>
+
+</div>
+
+</div>
+
+    <!-- Scripts -->
+
+    
+
+    <script src="assets/js/markets.js"></script>
+
+    <script src="assets/js/app.js"></script>
+
+    <script src="assets/js/dropdown.js"></script>
+
+    <script src="assets/js/mobile-menu.js"></script>
+
+    <script src="assets/js/hero-data.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+     <script src="assets/js/markets-data.js"></script>
+
+
+
+    <script src="assets/js/hero-slider.js"></script>
+
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="assets/js/markets-render.js"></script>
+
+    <script>
+        lucide.createIcons();
+
+    </script>
+<script>
+const loader = document.getElementById("pageLoader");
+
+window.addEventListener("load", () => {
+
+    // Keep loader visible for a short time
+    setTimeout(() => {
+
+        loader.classList.add("hide");
+
+        setTimeout(() => {
+
+            loader.remove();
+
+        }, 700);
+
+    }, 1500); // 1.5 seconds
+
+});
+</script>
+
+</body>
+
+</html>
