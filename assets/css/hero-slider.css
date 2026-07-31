@@ -570,13 +570,7 @@ font-size:1.5rem;
 
 }
 
-.hero-changing .hero-left,
-.hero-changing .hero-chart{
-    opacity: 0;
-    transform: translateX(-60px);
-    filter: blur(8px);
-    transition: all .55s cubic-bezier(.22,.61,.36,1);
-}
+
 
 /* ===================================
    PREMIUM LIVE FEED
@@ -663,29 +657,7 @@ font-size:1.5rem;
     animation: heroEnter .55s ease;
 }
 
-@keyframes heroEnter{
 
-    from{
-
-        opacity:0;
-
-        transform:translateX(120px);
-
-        filter:blur(8px);
-
-    }
-
-    to{
-
-        opacity:1;
-
-        transform:translateX(0);
-
-        filter:blur(0);
-
-    }
-
-}
 
 /*====================================
  HERO STAGGER ANIMATION
@@ -845,13 +817,7 @@ font-size:1.5rem;
 
 }
 
-.hero-enter{
 
-    animation:heroEnter .55s ease;
-
-    box-shadow:0 25px 60px rgba(0,0,0,.35);
-
-}
 
 #heroChart{
 
