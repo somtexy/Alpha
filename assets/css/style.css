@@ -2458,15 +2458,15 @@ justify-content:center;
 .email-row{
 
     display:flex;
-    gap:12px;
+    gap:9px;
 
 }
 
 .email-row input{
 
-    flex:1;
+    width:70%;
 
-    height:56px;
+    height:52px;
 
     background:#101010;
 
@@ -2482,6 +2482,7 @@ justify-content:center;
 
 }
 
+
 .email-row input:focus{
 
     outline:none;
@@ -2492,7 +2493,7 @@ justify-content:center;
 
 .email-row button{
 
-    width:130px;
+    width:90px;
 
     border:none;
 
@@ -2502,9 +2503,11 @@ justify-content:center;
 
     color:white;
 
-    font-weight:700;
+    font-weight:600;
 
     cursor:pointer;
+
+    height: 48px;
 
 }
 
