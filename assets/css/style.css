@@ -402,11 +402,15 @@ min-height:520px;
 
 position:relative;
 
+overflow:hidden;
+    isolation:isolate;
+
 background:linear-gradient(
 180deg,
 #171717,
 #111111
 );
+
 
 }
 
@@ -2192,10 +2196,11 @@ FOOTER
 
 .footer-social{
 
-    display:flex;
-
-    gap:18px;
-
+    display: flex;
+    flex-wrap: wrap;
+    
+    gap: 12px;
+    max-width: 100%;
 }
 
 .footer-social a{
@@ -2777,3 +2782,4 @@ PAGE LOADER
     z-index: 5;
 
 }
+
